@@ -1,0 +1,425 @@
+[
+  {
+    "row_no": "901",
+    "reasons": [
+      "unreadable/invalid date: 19/12/2026"
+    ],
+    "raw": {
+      "row_no": "901",
+      "entered_at": "2026-12-01 10:05:12",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "19/12/2026",
+      "time": "6-7 pm",
+      "court": "Box 1",
+      "customer": "Rohit",
+      "phone": "98260 11001",
+      "amount": "1600",
+      "paid": "Y",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "904",
+    "reasons": [
+      "unreadable/invalid date: 19/12/2026"
+    ],
+    "raw": {
+      "row_no": "904",
+      "entered_at": "2026-12-02 12:30:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "19/12/2026",
+      "time": "7-8 pm",
+      "court": "box1",
+      "customer": "Sameer",
+      "phone": "9826011004",
+      "amount": "1600",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "905",
+    "reasons": [
+      "unreadable/invalid date: 19/12/2026"
+    ],
+    "raw": {
+      "row_no": "905",
+      "entered_at": "2026-12-03 18:45:10",
+      "entered_by": "vn.desk1",
+      "venue": "Vijay Nagar",
+      "date": "19/12/2026",
+      "time": "11pm-12am",
+      "court": "Box 1",
+      "customer": "Yash (night group)",
+      "phone": "98260 11005",
+      "amount": "1200",
+      "paid": "paid",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "906",
+    "reasons": [
+      "unreadable/invalid date: 17/12/2026"
+    ],
+    "raw": {
+      "row_no": "906",
+      "entered_at": "2026-12-03 18:47:55",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "17/12/2026",
+      "time": "11pm-12am",
+      "court": "Box 1",
+      "customer": "Yash (night group)",
+      "phone": "98260 11005",
+      "amount": "1200",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "907",
+    "reasons": [
+      "unreadable/invalid date: 19/12/2026"
+    ],
+    "raw": {
+      "row_no": "907",
+      "entered_at": "2026-12-04 10:00:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "19/12/2026",
+      "time": "6-7 pm",
+      "court": "Box 1",
+      "customer": "Rohit",
+      "phone": "+91-98260-11001",
+      "amount": "1600",
+      "paid": "N",
+      "notes": "repeat entry?"
+    }
+  },
+  {
+    "row_no": "908",
+    "reasons": [
+      "unreadable/invalid date: 20/12/2026"
+    ],
+    "raw": {
+      "row_no": "908",
+      "entered_at": "2026-12-10 11:00:00",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "20/12/2026",
+      "time": "10-11 am",
+      "court": "Box 1",
+      "customer": "Tanvi",
+      "phone": "9826011008",
+      "amount": "1000",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "909",
+    "reasons": [
+      "unreadable/invalid date: 20/12/2026"
+    ],
+    "raw": {
+      "row_no": "909",
+      "entered_at": "2026-12-09 18:30:00",
+      "entered_by": "owner",
+      "venue": "VN",
+      "date": "20/12/2026",
+      "time": "10:00-11:00",
+      "court": "Box 1",
+      "customer": "Parth",
+      "phone": "9826011009",
+      "amount": "1000",
+      "paid": "Y",
+      "notes": "owner took this on phone"
+    }
+  },
+  {
+    "row_no": "915",
+    "reasons": [
+      "unreadable/invalid date: 31 Nov"
+    ],
+    "raw": {
+      "row_no": "915",
+      "entered_at": "2026-12-05 09:30:00",
+      "entered_by": "rau.desk",
+      "venue": "RAU",
+      "date": "31 Nov",
+      "time": "6-7 pm",
+      "court": "Cricket",
+      "customer": "Gaurav",
+      "phone": "9826011015",
+      "amount": "Rs 1,400",
+      "paid": "",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "922",
+    "reasons": [
+      "unreadable/invalid date: 19/12/2026",
+      "cancelled booking"
+    ],
+    "raw": {
+      "row_no": "922",
+      "entered_at": "2026-12-07 08:10:00",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "19/12/2026",
+      "time": "9-10 pm",
+      "court": "Box 2",
+      "customer": "Kabir",
+      "phone": "9826011022",
+      "amount": "1600",
+      "paid": "N",
+      "notes": "CXL - called on 8th"
+    }
+  },
+  {
+    "row_no": "923",
+    "reasons": [
+      "unreadable/invalid date: 22/12/2026"
+    ],
+    "raw": {
+      "row_no": "923",
+      "entered_at": "2026-12-08 12:00:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "22/12/2026",
+      "time": "6-7 pm",
+      "court": "Box 2",
+      "customer": "Kabir",
+      "phone": "9826011022",
+      "amount": "1400",
+      "paid": "N",
+      "notes": "shifted from 19th"
+    }
+  },
+  {
+    "row_no": "924",
+    "reasons": [
+      "unreadable/invalid date: 16/12/2026"
+    ],
+    "raw": {
+      "row_no": "924",
+      "entered_at": "2026-12-08 13:00:00",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "16/12/2026",
+      "time": "6-8 am",
+      "court": "Box 2",
+      "customer": "Little Champs Academy",
+      "phone": "9826011024",
+      "amount": "2800",
+      "paid": "Y",
+      "notes": "every Wed & Fri till 25/12/2026"
+    }
+  },
+  {
+    "row_no": "928",
+    "reasons": [
+      "unreadable/invalid date: 25/12/2026"
+    ],
+    "raw": {
+      "row_no": "928",
+      "entered_at": "2026-12-09 09:20:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "25/12/2026",
+      "time": "11-12 am",
+      "court": "Box 1",
+      "customer": "Nitin",
+      "phone": "9826011028",
+      "amount": "1000",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "929",
+    "reasons": [
+      "unreadable/invalid date: 26/12/2026"
+    ],
+    "raw": {
+      "row_no": "929",
+      "entered_at": "2026-12-09 09:25:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "26/12/2026",
+      "time": "11-12 pm",
+      "court": "Box 1",
+      "customer": "Simran",
+      "phone": "9826011029",
+      "amount": "1000",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "931",
+    "reasons": [
+      "unreadable/invalid date: 27/12/2026"
+    ],
+    "raw": {
+      "row_no": "931",
+      "entered_at": "2026-12-09 10:30:00",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "27/12/2026",
+      "time": "5-6 pm",
+      "court": "Box 1",
+      "customer": "Deepak",
+      "phone": "98260 1103",
+      "amount": "1600",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "932",
+    "reasons": [
+      "unreadable/invalid date: 12/19/2026"
+    ],
+    "raw": {
+      "row_no": "932",
+      "entered_at": "2026-12-09 11:00:00",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "12/19/2026",
+      "time": "6-7 pm",
+      "court": "Box 2",
+      "customer": "Juhi",
+      "phone": "9826011032",
+      "amount": "1600",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "933",
+    "reasons": [
+      "unknown venue: Bhawarkua",
+      "unreadable/invalid date: 19/12/2026"
+    ],
+    "raw": {
+      "row_no": "933",
+      "entered_at": "2026-12-09 11:30:00",
+      "entered_by": "owner",
+      "venue": "Bhawarkua",
+      "date": "19/12/2026",
+      "time": "6-7 pm",
+      "court": "Box 1",
+      "customer": "Salman",
+      "phone": "9826011033",
+      "amount": "1600",
+      "paid": "N",
+      "notes": "new venue?"
+    }
+  },
+  {
+    "row_no": "934",
+    "reasons": [
+      "unreadable/invalid date: 28/12/2026"
+    ],
+    "raw": {
+      "row_no": "934",
+      "entered_at": "2026-12-09 12:00:00",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "28/12/2026",
+      "time": "5-9 pm",
+      "court": "Box 2",
+      "customer": "Corporate cup (Vivek)",
+      "phone": "9826011034",
+      "amount": "5600",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "935",
+    "reasons": [
+      "unreadable/invalid date: 20/12/2026"
+    ],
+    "raw": {
+      "row_no": "935",
+      "entered_at": "2026-12-11 17:00:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "20/12/2026",
+      "time": "10-11 am",
+      "court": "box 1",
+      "customer": "Parth",
+      "phone": "+91 98260 11009",
+      "amount": "1000",
+      "paid": "N",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "937",
+    "reasons": [
+      "unreadable/invalid date: 28/12/2026"
+    ],
+    "raw": {
+      "row_no": "937",
+      "entered_at": "2026-12-10 10:00:00",
+      "entered_by": "vn.desk1",
+      "venue": "VN",
+      "date": "28/12/2026",
+      "time": "6-7 pm",
+      "court": "Box 1",
+      "customer": "Rekha",
+      "phone": "9826011037",
+      "amount": "1400",
+      "paid": "adv 2000",
+      "notes": ""
+    }
+  },
+  {
+    "row_no": "941",
+    "reasons": [
+      "unreadable/invalid date: 31/11/2026",
+      "cancelled booking"
+    ],
+    "raw": {
+      "row_no": "941",
+      "entered_at": "2026-12-10 12:00:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "31/11/2026",
+      "time": "6-7 pm",
+      "court": "Box 2",
+      "customer": "Uday",
+      "phone": "9826011041",
+      "amount": "1600",
+      "paid": "N",
+      "notes": "Cancelled by customer"
+    }
+  },
+  {
+    "row_no": "942",
+    "reasons": [
+      "unreadable/invalid date: 24/12/2026"
+    ],
+    "raw": {
+      "row_no": "942",
+      "entered_at": "2026-12-10 12:30:00",
+      "entered_by": "vn.desk2",
+      "venue": "VN",
+      "date": "24/12/2026",
+      "time": "6-7 pm",
+      "court": "Box 1",
+      "customer": "Hemant",
+      "phone": "9826011042",
+      "amount": "1400",
+      "paid": "N",
+      "notes": "every Thu till 31 Dec and"
+    }
+  }
+]
