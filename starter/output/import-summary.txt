@@ -13,4 +13,4 @@ BAD_TIME 7
 UNKNOWN_PITCH 5
 NEEDS_PHONE 8
 imported value ₹6,80,300
-paid before import ₹2,33,800
+paid before import ₹2,32,200
