@@ -169,7 +169,7 @@ export function importRegister(db, csvText) {
         continue;
       }
        const pitch = getPitch(pitchId);
-const venueId = pitch?.venue ?? pitchId.split('-')[0];
+       const venueId = pitch?.venue ?? pitchId.split('-')[0];
       const phone = normalisePhone(row.phone);
       if (!phone) {
         report.push({ rowNo, slotId: '', outcome: 'NEEDS_PHONE', bookingRef: '', note: 'missing or invalid phone' });

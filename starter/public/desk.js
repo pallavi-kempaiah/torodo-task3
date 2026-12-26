@@ -3,10 +3,21 @@ import { formatHour, formatRupees } from './format.js';
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  pick: $('pick'), venue: $('venue'), date: $('date'), print: $('print'), title: $('title'), status: $('status'),
-  totals: $('totals'), thead: document.querySelector('#sheet thead'), tbody: document.querySelector('#sheet tbody'),
-  payDialog: $('pay-dialog'), payForm: $('pay-form'), paySummary: $('pay-summary'), payAmount: $('pay-amount'),
-  payError: $('pay-error'), payCancel: $('pay-cancel'),
+  pick: $('pick'),
+  venue: $('venue'),
+  date: $('date'),
+  print: $('print'),
+  title: $('title'),
+  status: $('status'),
+  totals: $('totals'),
+  thead: document.querySelector('#sheet thead'),
+  tbody: document.querySelector('#sheet tbody'),
+  payDialog: $('pay-dialog'),
+  payForm: $('pay-form'),
+  paySummary: $('pay-summary'),
+  payAmount: $('pay-amount'),
+  payError: $('pay-error'),
+  payCancel: $('pay-cancel'),
 };
 let paying = null;
 
@@ -33,22 +44,94 @@ const el = (tag, attrs = {}, ...children) => {
   return node;
 };
 
-// TODO (rule D7): show the six totals (bookings, arrived, no-show, value, paid, still due) in els.totals.
 function renderTotals(t) {
+  els.totals.replaceChildren();
+  if (!t) return;
+  const items = [
+    ['Bookings', String(t.bookings ?? 0)],
+    ['Arrived', String(t.arrived ?? 0)],
+    ['No-show', String(t.noShow ?? 0)],
+    ['Value', formatRupees(t.amountPaise ?? 0)],
+    ['Paid', formatRupees(t.paidPaise ?? 0)],
+    ['Still due', formatRupees(t.duePaise ?? 0)],
+  ];
+  for (const [label, val] of items) {
+    els.totals.append(el('div', {}, el('span', { class: 'small' }, label), el('strong', {}, val)));
+  }
 }
 
-// TODO (rule D7): one table cell for a booking: name, "Phone ending 1234", a source badge,
-// amount / paid / due, the check-in state, and buttons: Arrived, No-show, Undo (when checked in)
-// and Take payment (when something is due). The buttons call checkin(b, ...) and openPayment(b).
 function bookingCell(b) {
-  return el('div', { class: 'booking' }, b.name);
+  const source = b.source || 'desk';
+  const badge = el('span', { class: `badge ${source}` }, source);
+  const phone = b.phoneLast4 ? `Phone ending ${b.phoneLast4}` : 'No phone';
+  const money = el(
+    'div',
+    { class: 'money' },
+    `${formatRupees(b.amountPaise)} / ${formatRupees(b.paidPaise)} · `,
+    el('span', { class: 'due' }, `${formatRupees(b.duePaise)} due`)
+  );
+
+  const actions = el('div', { class: 'cell-actions' });
+  if (b.checkin !== 'arrived') {
+    actions.append(el('button', { type: 'button', onclick: () => checkin(b, 'arrived') }, 'Arrived'));
+  }
+  if (b.checkin !== 'no_show') {
+    actions.append(el('button', { type: 'button', onclick: () => checkin(b, 'no_show') }, 'No-show'));
+  }
+  if (b.checkin) {
+    actions.append(el('button', { type: 'button', onclick: () => checkin(b, null) }, 'Undo'));
+  }
+  if (b.duePaise > 0) {
+    actions.append(el('button', { type: 'button', onclick: () => openPayment(b) }, 'Take payment'));
+  }
+
+  const checkinLine = b.checkin
+    ? el('div', { class: `checkin ${b.checkin}` }, b.checkin === 'arrived' ? 'Arrived' : 'No-show')
+    : null;
+
+  return el(
+    'div',
+    { class: 'booking' },
+    el('div', { class: 'who' }, b.name, ' ', badge),
+    el('div', { class: 'small' }, phone, ' · ', b.ref),
+    money,
+    checkinLine,
+    actions
+  );
 }
 
-// TODO (rule D7): draw the page title, the totals, the header row (Time + one column per pitch)
-// and one table row per hour. An empty cell says "free". A closed day shows a message instead.
 function renderSheet(day) {
   els.title.textContent = `${day.venue.name} - ${day.weekday} ${day.date}`;
-  els.status.textContent = 'TODO: draw the day sheet (public/desk.js).';
+  renderTotals(day.totals);
+
+  els.thead.replaceChildren();
+  els.tbody.replaceChildren();
+
+  if (day.closed) {
+    els.status.textContent = 'Closed on this day.';
+    return;
+  }
+
+  els.status.textContent = `${day.rows.length} hourly slots.`;
+
+  const headRow = el('tr', {}, el('th', { class: 'time' }, 'Time'));
+  for (const p of day.pitches || []) {
+    headRow.append(el('th', {}, p.name || p.id));
+  }
+  els.thead.append(headRow);
+
+  const sortedRows = [...(day.rows || [])].sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  for (const r of sortedRows) {
+    const tr = el('tr', {}, el('th', { class: 'time' }, `${formatHour(r.start)} – ${formatHour(r.end)}`));
+    for (const cell of r.cells || []) {
+      if (!cell) {
+        tr.append(el('td', { class: 'free' }, 'free'));
+      } else {
+        tr.append(el('td', {}, bookingCell(cell)));
+      }
+    }
+    els.tbody.append(tr);
+  }
 }
 
 async function loadDay() {
@@ -62,27 +145,62 @@ async function loadDay() {
   }
 }
 
-// TODO (rule D4): POST the check-in, then reload the day. Show the server's error message if it refuses.
 async function checkin(b, status) {
+  try {
+    await api('POST', `/api/desk/bookings/${b.id}/checkin`, { status });
+    await loadDay();
+  } catch (err) {
+    els.status.textContent = err.message;
+  }
 }
 
-// TODO (rule D5): fill and open the payment dialog for this booking.
 function openPayment(b) {
   paying = b;
+  els.payError.textContent = '';
+  els.paySummary.textContent = `${b.name} (${b.ref}) — due ${formatRupees(b.duePaise)}`;
+  els.payAmount.max = String(Math.max(1, Math.ceil(b.duePaise / 100)));
+  els.payAmount.value = String(Math.max(1, Math.round(b.duePaise / 100)));
+  els.payDialog.showModal();
 }
 
-// TODO (rule D5): send the payment (rupees typed by the desk -> paise), close the dialog and reload,
-// or show the server's error message inside the dialog.
 els.payForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (!paying) return;
+  els.payError.textContent = '';
+
+  const rupees = Number(els.payAmount.value);
+  if (!Number.isFinite(rupees) || rupees <= 0) {
+    els.payError.textContent = 'Enter a valid amount in rupees.';
+    return;
+  }
+
+  const amountPaise = Math.round(rupees * 100);
+  const method = els.payForm.querySelector('input[name="method"]:checked')?.value || 'cash';
+
+  try {
+    await api('POST', `/api/desk/bookings/${paying.id}/payments`, { amountPaise, method });
+    paying = null;
+    els.payDialog.close();
+    await loadDay();
+  } catch (err) {
+    els.payError.textContent = err.message;
+  }
 });
-els.payCancel.addEventListener('click', () => els.payDialog.close());
-els.pick.addEventListener('submit', (event) => { event.preventDefault(); loadDay(); });
+
+els.payCancel.addEventListener('click', () => {
+  paying = null;
+  els.payDialog.close();
+});
+els.pick.addEventListener('submit', (event) => {
+  event.preventDefault();
+  loadDay();
+});
 els.print.addEventListener('click', () => window.print());
 
 const { venues } = await api('GET', '/api/venues');
 for (const v of venues) els.venue.append(el('option', { value: v.id }, v.name));
 const params = new URLSearchParams(location.search);
 els.venue.value = params.get('venue') || 'VN';
-els.date.value = params.get('date') || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+els.date.value =
+  params.get('date') || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 loadDay();
